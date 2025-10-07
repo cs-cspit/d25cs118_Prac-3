@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Registration</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 35px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      width: 400px;
+      transition: 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    label {
+      font-weight: 500;
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1.5px solid #ccc;
+      margin-bottom: 5px;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #4cafef;
+      box-shadow: 0 0 6px rgba(76, 175, 239, 0.3);
+      outline: none;
+    }
+
+    .error {
+      color: #d93025;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none; /* hidden until validation fails */
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #4cafef;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <form id="regForm">
+      <label for="fname">First Name</label>
+      <input type="text" id="fname" name="fname" required>
+      <div class="error" id="fnameError"></div>
+
+      <label for="lname">Last Name</label>
+      <input type="text" id="lname" name="lname" required>
+      <div class="error" id="lnameError"></div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+      <div class="error" id="emailError"></div>
+
+      <label for="mobile">Mobile</label>
+      <input type="tel" id="mobile" name="mobile" required>
+      <div class="error" id="mobileError"></div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <div class="error" id="passwordError"></div>
+
+      <label for="cpassword">Confirm Password</label>
+      <input type="password" id="cpassword" name="cpassword" required>
+      <div class="error" id="cpasswordError"></div>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let isValid = true;
+
+      // Inputs
+      let fname = document.getElementById("fname").value.trim();
+      let lname = document.getElementById("lname").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let mobile = document.getElementById("mobile").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let cpassword = document.getElementById("cpassword").value.trim();
+
+      // Reset errors
+      document.querySelectorAll(".error").forEach(el => {
+        el.innerText = "";
+        el.style.display = "none";
+      });
+
+      // First Name
+      if (fname.length < 2) {
+        showError("fnameError", "First name must be at least 2 characters.");
+        isValid = false;
+      }
+
+      // Last Name
+      if (lname.length < 2) {
+        showError("lnameError", "Last name must be at least 2 characters.");
+        isValid = false;
+      }
+
+      // Email
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        showError("emailError", "Enter a valid email address.");
+        isValid = false;
+      }
+
+      // Mobile
+      let mobilePattern = /^[0-9]{10}$/;
+      if (!mobile.match(mobilePattern)) {
+        showError("mobileError", "Enter a valid 10-digit mobile number.");
+        isValid = false;
+      }
+
+      // Password
+      if (password.length < 6) {
+        showError("passwordError", "Password must be at least 6 characters.");
+        isValid = false;
+      }
+
+      // Confirm Password
+      if (password !== cpassword) {
+        showError("cpasswordError", "Passwords do not match.");
+        isValid = false;
+      }
+
+      // If valid
+      if (isValid) {
+        alert("✅ Registration Successful!");
+        document.getElementById("regForm").reset();
+      }
+    });
+
+    function showError(id, message) {
+      let errorDiv = document.getElementById(id);
+      errorDiv.innerText = message;
+      errorDiv.style.display = "block";
+    }
+  </script>
+</body>
+</html>
